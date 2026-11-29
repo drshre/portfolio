@@ -12,7 +12,7 @@ const SCRIPTS = [
   "/lib/GLTFLoader.js",
   "/lib/meshopt_decoder.js",
   "/content.js?v=24", // projects + page templates, shared with the list view; bump v when you edit it
-  "/scene.js?v=14",
+  "/scene.js?v=15",
 ];
 
 function load(src: string) {

@@ -1189,7 +1189,7 @@ const nameSign = new THREE.Group();
     x.fillStyle = "#2A1B10"; for (const [bx, by] of [[260, 375], [900, 375], [330, 650], [860, 650]]) { x.beginPath(); x.arc(bx, by, 8, 0, Math.PI * 2); x.fill(); }
     x.fillStyle = "#F1E6C8"; x.textAlign = "center"; x.textBaseline = "middle";
     x.font = '400 122px "Lilita One", "Outfit", sans-serif'; x.fillText("SHREYAS PARAT", 590, 285);
-    x.font = '400 80px "Pacifico", cursive'; x.fillText("Design & Build", 590, 465, 680);
+    x.font = '400 80px "Pacifico", cursive'; x.fillText("Designer & Builder", 590, 465, 680);
     tex.needsUpdate = true;
   };
   draw(); if (document.fonts) Promise.all([document.fonts.load('122px "Lilita One"'), document.fonts.load('80px "Pacifico"')]).then(draw, draw);
