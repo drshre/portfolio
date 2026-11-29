@@ -1089,7 +1089,6 @@ function renderProps() {
       <div class="box">
         <h3>About</h3>
         <p class="q">I'm a design engineer who builds the answers to <i>what if</i>.</p>
-        <p class="prose">Each object on this table stands for a question I couldn't stop asking, and the app I built to answer it. I trained as a mechanical engineer, ran thermal simulations at General Motors, and have written my own iOS apps in Swift since 2020. Today I'm Product Lead at Five &amp; Done.</p>
       </div>
       <div class="box">
         <h3>Get around</h3>

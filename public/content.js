@@ -425,7 +425,12 @@ function aboutHTML(opts = {}) {
             <p class="pd-role">Design &amp; Build</p>
           </header>
           <div>
-            <p class="ab-lede">I'm a design engineer who builds the answers to <i>what if</i>. I trained as a mechanical engineer, ran thermal simulations at General Motors, and have written my own iOS apps in Swift since 2020. Today I'm Product Lead at Five &amp; Done, where I co-founded Offleash, the studio's innovation arm.</p>
+            <p class="ab-head">Making things that haven’t been made yet.</p>
+            <p class="ab-lede">I’m Shreyas, a product builder who tackles problems, new and old, in ways they haven’t been solved before.</p>
+            <p class="ab-lede">I started out as a mechanical engineer because I like troubleshooting, experimenting, and making things, but fell in love with the speed at which I could create for digital spaces. So roughly 14 years ago, I jumped into Adobe Illustrator and never looked back. Now, I’m a designer, I’m an engineer, I’m a problem solver.</p>
+            <p class="ab-lede">My view is that products are for people, and because all people are different, there’s no one right answer. For that reason, I’m never content with the status quo or the known way of doing things. I think there’s always an opportunity to do something different, more opinionated, and more focused.</p>
+            <p class="ab-lede">Sometimes that’s a new take on something familiar, like rethinking how the humdrum alarm clock works. Sometimes it’s creating something that didn’t exist at all, like designing how people interact with a car that drives itself (US Patent 10,518,786).</p>
+            <p class="ab-lede">If you’re looking for something proven and on the beaten path, I’m probably not your guy, and that’s okay. But if you want something different, something invented, let’s make it happen together.</p>
             <div class="ab-ctas">
               <a class="sign r gold" href="mailto:shreyas.parat@gmail.com"><span>Email me</span></a>
             </div>

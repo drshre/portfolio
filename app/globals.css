@@ -798,6 +798,8 @@ body { background: var(--horizon); }
 .t-about .pd-name { font-size: clamp(44px, 9cqi, 88px); }
 .t-about .ab-lede { margin: 0; max-width: 34em; font-size: clamp(15px, 2.3cqi, 17.5px); }
 .t-about .ab-ctas { margin: 26px 0 0; }
+.t-about .ab-head { margin: 0 0 16px; font-weight: 600; font-size: clamp(19px, 3cqi, 24px); line-height: 1.3; color: var(--pd-ink); }
+.t-about .ab-lede + .ab-lede { margin-top: 0.9em; }
 .t-bg { justify-content: space-between; }
 .t-bg h2.bt-label { margin: 0; }
 .t-bg .ab-list li { grid-template-columns: 64px 1fr; padding: 13px 0; font-size: 14px; }
