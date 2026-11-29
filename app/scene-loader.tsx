@@ -11,7 +11,7 @@ const SCRIPTS = [
   "/lib/RoomEnvironment.js",
   "/lib/GLTFLoader.js",
   "/lib/meshopt_decoder.js",
-  "/content.js?v=23", // projects + page templates, shared with the list view; bump v when you edit it
+  "/content.js?v=24", // projects + page templates, shared with the list view; bump v when you edit it
   "/scene.js?v=14",
 ];
 
