@@ -4,7 +4,7 @@
     "name": "Outlandish",
     "order": 0,
     "ready": true,
-    "color": "6F7F4B/",
+    "color": "#6F7F4B",
     "color2": "#EDEAE1",
     "color3": "#BBA063",
     "role": "Solo designer & engineer",
@@ -126,11 +126,11 @@
     "beats": [
       {
         "h": "Sourcing the content",
-        "b": "All images are from Wikimedia Commons, used under Creative Commons licenses, then repainted within the app. All recordings are sourced from xeno-canto.org and re-formatted for AlarmKit"
+        "b": "All images are from Wikimedia Commons, used under Creative Commons licenses, then repainted within the app. All recordings are sourced from xeno-canto.org and re-formatted for AlarmKit."
       },
       {
         "h": "Crafting the whimsy",
-        "b": "Birds have always evoked a sense of whimsy in me, so I developed an loose, hand-drawn aesthetic that fillsthe app. If we must wake up using a digital alarm, this one stays true to its natural roots."
+        "b": "Birds have always evoked a sense of whimsy in me, so I developed a loose, hand-drawn aesthetic that fills the app. If we must wake up using a digital alarm, this one stays true to its natural roots."
       },
       {
         "h": "Set your schedule",

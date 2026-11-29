@@ -78,7 +78,7 @@ const DETAILS = {
     build: "Designed and built in Swift and SwiftUI. Most people wake at a handful of familiar times, so the core interaction is a grid of hours you tap directly, and alarms switch on or off as a set.",
     design: "No scroll wheel. Hours are big targets you can hit without your glasses, alarms toggle together, and the palette stays dim enough for a dark bedroom.",
     taught: "With the scroll wheel gone, much of the old screen turned out to exist only to support it. Change the input and the rest of the interface rearranges itself around the person.",
-    links: [["Try it out", ""]] /* paste Allora TestFlight URL */
+    links: [["Try it out on TestFlight", "https://testflight.apple.com/join/yV6NezCs"]]
   },
   starling: {
     answer: "an alarm app for iPhone that wakes you with a different birdsong each day.",
@@ -86,7 +86,7 @@ const DETAILS = {
     build: "Designed and built in Swift and SwiftUI. Each morning picks a different birdsong, so the alarm never settles into a sound you dread.",
     design: "The whole app has a hand-painted look, so it feels like something a person made, warm enough for the first thing you see each day.",
     taught: "Still in development. This is where the lesson will go.",
-    links: [["Try it out", ""]] /* paste Starling TestFlight URL */, pending: true
+    links: [["Email me for beta access", "mailto:shreyas.parat@gmail.com?subject=Starling%20beta"]], pending: true
   },
   estimator: {
     answer: "an AI estimator for Five & Done, built through Offleash, the studio's innovation arm.",
@@ -332,7 +332,7 @@ function sheetHTML(p) {
       : a.animatic ? { cls: "t-screen t-animv", tone: "shot", html: `<div class="bt-phone"><video src="${a.animatic}" poster="${a.animatic.replace(/\.mp4$/, ".jpg")}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.name)} animatic"></video></div>` }
       : ({ cls: "t-anim", html: `${label("Animatic")}<span class="play" aria-hidden="true"></span><span class="bt-cap">${c.animatic ? esc(c.animatic) : `The ${esc(p.name)} animatic will play here`}</span>` }),
     ask: () => c.ask.length ? { cls: "t-ask", html: `<span class="bt-label">Ask me more about</span><ul>${c.ask.map(t => `<li><a href="${mail(t)}">${esc(t.charAt(0).toUpperCase() + t.slice(1))}<span aria-hidden="true">→</span></a></li>`).join("")}</ul>` } : null,
-    link: () => d.links && d.links.some(([, u]) => u) ? { cls: "t-link", html: d.links.filter(([, u]) => u).map(([t, u]) => `<a href="${u}" target="_blank" rel="noopener">${label("Visit")}<b>${esc(t)}</b><span aria-hidden="true">↗</span></a>`).join("") } : null,
+    link: () => d.links && d.links.some(([, u]) => u) ? { cls: "t-link", html: d.links.filter(([, u]) => u).map(([t, u]) => `<a href="${u}"${/^https?:/.test(u) ? ' target="_blank" rel="noopener"' : ""}>${label("Visit")}<b>${esc(t)}</b><span aria-hidden="true">↗</span></a>`).join("") } : null,
     sketch: () => p.id === "allora" ? { cls: "t-sketch", html: `${label("Try it")}${alloraSketch()}` } : null
   };
 
@@ -374,6 +374,7 @@ function footerHTML(currentId) {
             <p class="ft-sub">Tell me what you're building. Email is the quickest way to reach me.</p>
             <div class="ft-actions">
               <a class="sign r gold" href="mailto:shreyas.parat@gmail.com"><span>Email me</span></a>
+              <a class="sign r" href="https://www.linkedin.com/in/shreyasparat" target="_blank" rel="noopener"><span>LinkedIn</span></a>
             </div>
           </div>
           <nav class="ft-cols" aria-label="Footer">
@@ -422,7 +423,7 @@ function aboutHTML(opts = {}) {
     intro: () => ({ cls: "t-about", html: `
           <header>
             <h1 class="pd-name">Shreyas Parat</h1>
-            <p class="pd-role">Design &amp; Build</p>
+            <p class="pd-role">Design Engineer</p>
           </header>
           <div>
             <p class="ab-head">Making things that haven’t been made yet.</p>
