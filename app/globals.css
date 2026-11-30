@@ -624,6 +624,19 @@ body { background: var(--horizon); }
 
 /* the way between the two views */
 .view-toggle { position: absolute; top: 18px; right: 18px; z-index: 3; --tilt: 2deg; }
+/* top-right sign cluster on the meadow: sound toggle + List view */
+.top-signs { position: absolute; top: 18px; right: 18px; z-index: 3; display: flex; align-items: center; gap: 14px; }
+.top-signs .view-toggle { position: relative; top: auto; right: auto; }
+.sound-toggle { --tilt: -2deg; appearance: none; -webkit-appearance: none; margin: 0; }
+.sound-toggle::after { display: none; }
+.sound-toggle > span { padding: 9px 11px; min-width: 18px; min-height: 18px; justify-content: center; }
+.sound-toggle svg { display: block; }
+.sound-toggle[aria-pressed="false"] > span { opacity: 0.85; }
+/* on mobile the project strip owns the top edge, so the sound sign drops to the bottom-right corner */
+@media (max-width: 860px) {
+  .top-signs { top: auto; right: 14px; bottom: max(18px, calc(env(safe-area-inset-bottom) + 12px)); }
+  .sound-toggle > span { padding: 12px 13px; }
+}
 .lv .lv-3d { --tilt: 1.5deg; }
 /* on mobile the List view sign leads the project strip instead */
 @media (max-width: 860px) { .view-toggle { display: none; } }

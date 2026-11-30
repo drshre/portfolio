@@ -12,7 +12,8 @@ const SCRIPTS = [
   "/lib/GLTFLoader.js",
   "/lib/meshopt_decoder.js",
   "/content.js?v=25", // projects + page templates, shared with the list view; bump v when you edit it
-  "/scene.js?v=15",
+  "/sfx.js?v=4", // synthesized sound effects (window.sfx); scene.js calls into it
+  "/scene.js?v=16",
 ];
 
 function load(src: string) {

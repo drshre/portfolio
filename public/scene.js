@@ -1457,10 +1457,12 @@ let routeId = "";
 function applyRoute(initial) {
   const id = location.hash.replace("#", "");
   const wasAway = routeId !== ""; routeId = id;
-  if (id === "about") { if (selected) select(null); showAbout(initial === true); return; }
+  const fx = initial !== true && window.sfx;
+  if (id === "about") { if (fx) sfx.about(); if (selected) select(null); showAbout(initial === true); return; }
   const g = objects.find(o => o.userData.project.id === id);
-  if (g) { if (g !== selected) select(g, true); showSheet(g, initial === true); }
+  if (g) { if (fx) sfx.open(objects.indexOf(g)); if (g !== selected) select(g, true); showSheet(g, initial === true); }
   else {
+    if (fx && wasAway) sfx.close();
     hideSheet(); if (selected && !initial) select(null);
     // Back on the meadow from a project or the about page: pull the camera back to the home view,
     // so nobody has to zoom out by hand to pick the next project.
@@ -1596,7 +1598,7 @@ plist.addEventListener("click", e => { const b = e.target.closest("button[data-i
 plist.addEventListener("pointerover", e => {
   if (e.pointerType !== "mouse") return;
   const b = e.target.closest("button[data-id]"); const g = b ? objects.find(o => o.userData.project.id === b.dataset.id) : null;
-  if (g !== hovered) { hovered = g; refreshOutlines(); }
+  if (g !== hovered) { if (g && window.sfx) sfx.hover(objects.indexOf(g), 0.6); hovered = g; refreshOutlines(); }
 });
 plist.addEventListener("pointerleave", () => { hovered = null; refreshOutlines(); });
 
@@ -1873,9 +1875,11 @@ function tick(now) {
     pl.position.y = nameSign.userData.plankY + nameSign.userData.h * 0.1; }
   if (hoverQueued) {
     const sh = pickSign(hoverQueued);
-    const g = sh ? null : pick(hoverQueued); hoverQueued = null;
+    const g = sh ? null : pick(hoverQueued);
+    const pan = (hoverQueued.clientX / innerWidth * 2 - 1) * 0.6; hoverQueued = null;
+    if (sh && !signHover && !sheetOpen && window.sfx) sfx.sign(pan);
     signHover = sh;
-    if (g !== hovered) { hovered = g; refreshOutlines(); }
+    if (g !== hovered) { if (g && !sheetOpen && window.sfx) sfx.hover(objects.indexOf(g), pan); hovered = g; refreshOutlines(); }
     canvas.style.cursor = g || sh ? "pointer" : "";
   }
   if (!(sheetOpen && now - sheetSince > 700)) renderer.render(scene, camera);
@@ -1948,7 +1952,8 @@ window.__dbg = { THREE, camera, controls, objects, scene };
     done.add(id);
     hint.querySelector('[data-step="' + id + '"]').classList.add('is-done');
     count.textContent = done.size;
-    if (done.size === steps.length) hint.classList.add('is-complete');
+    if (window.sfx) sfx.coin();
+    if (done.size === steps.length) { hint.classList.add('is-complete'); if (window.sfx) setTimeout(sfx.fanfare, 380); }
   };
 
   // Watch what the visitor actually does on the canvas
