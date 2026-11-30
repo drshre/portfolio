@@ -446,7 +446,7 @@ function aboutHTML(opts = {}) {
             <li><b>2022</b><span>Joined Five &amp; Done</span></li>
             <li><b>2021</b><span>First designer at AllTakes</span></li>
             <li><b>2020</b><span>Shipped Outlandish, my first independent iOS app</span></li>
-            <li><b>2017</b><span>Co-founded GM's internal design studio</span></li>
+            <li><b>2017</b><span>Co-founded GM's internal innovation studio</span></li>
             <li><b>2015</b><span>B.S. Mechanical Engineering, University of Michigan</span></li>
           </ul>` })
   };
