@@ -446,6 +446,7 @@ body { background: var(--horizon); }
   border: 1px solid var(--ch-line);
   border-radius: 22px;  /* matches .bt bento tiles */
   overflow: hidden;
+  min-width: 230px;
   box-shadow: var(--ch-shadow);
   font-family: "Outfit", system-ui, sans-serif;
   opacity: 0;
@@ -484,27 +485,28 @@ body { background: var(--horizon); }
 .ctrl-close:focus-visible { outline: 2px solid var(--ch-accent); outline-offset: 1px; }
 @media (hover: hover) and (pointer: fine) { .ctrl-close:hover { color: var(--ch-ink); } }
 
-.ctrl-items { display: grid; grid-template-columns: repeat(var(--ctrl-n, 4), minmax(104px, 1fr)); }  /* equal columns, sized to the widest label */
+.ctrl-items { display: grid; grid-template-columns: 1fr; }
 .ctrl-item {
   display: flex;
-  flex-direction: column;
+  flex-direction: row;
   align-items: center;
-  gap: 7px;
-  padding: 14px 14px 15px;
-  text-align: center;
+  gap: 10px;
+  padding: 9px 18px 9px 14px;
+  text-align: left;
   opacity: 0;
   transform: translateY(6px);
 }
-.ctrl-item + .ctrl-item { border-left: 1px solid var(--ch-line); }
+.ctrl-item + .ctrl-item { border-top: 1px solid var(--ch-line); }
 .ctrl-hint.is-visible .ctrl-item { animation: ctrl-in 380ms var(--ease-out) forwards; animation-delay: calc(180ms + var(--i) * 70ms); }
 @keyframes ctrl-in { to { opacity: 1; transform: none; } }
 
 /* Button prompt: ink keycap with a cream glyph, like a controller prompt */
 .ctrl-key {
   position: relative;
-  width: 36px;
-  height: 36px;
-  border-radius: 10px;
+  width: 30px;
+  height: 30px;
+  flex: none;
+  border-radius: 9px;
   display: grid;
   place-items: center;
   background: var(--ch-key-bg);
@@ -522,7 +524,7 @@ body { background: var(--horizon); }
 @keyframes ctrl-nudge-y { 0%, 100% { transform: translateY(-2px); } 50% { transform: translateY(2px); } }
 
 .ctrl-action { font: 600 14px/1 "Outfit", system-ui, sans-serif; letter-spacing: -0.01em; color: var(--ch-ink); transition: color 200ms ease; }
-.ctrl-sub { font: 400 13px/1 "Outfit", system-ui, sans-serif; color: var(--ch-muted); white-space: nowrap; }
+.ctrl-sub { margin-left: auto; padding-left: 12px; font: 400 13px/1 "Outfit", system-ui, sans-serif; color: var(--ch-muted); white-space: nowrap; }
 
 /* Done: keycap presses in, turns brown, glyph swaps for a check */
 .ctrl-item.is-done .ctrl-key { background: var(--ch-done-bg); color: var(--ch-done-fg); box-shadow: 0 1px 0 var(--ch-done-edge); transform: translateY(2px); animation: ctrl-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1); }
@@ -550,24 +552,17 @@ body { background: var(--horizon); }
 .ctrl-key.move-p .ctrl-mouse { animation: ctrl-nudge-p 1.6s ease-in-out infinite; }
 @keyframes ctrl-nudge-p { 0%, 100% { transform: scale(0.86); } 50% { transform: scale(1.08); } }
 
-/* Touch: compact stacked rows (gesture · result), sitting low in the viewport */
+/* Touch: sitting low in the viewport with slightly larger touch-friendly targets */
 .ctrl-hint.is-touch {
   bottom: calc(18px + env(safe-area-inset-bottom));
   border-radius: 18px;
   min-width: 248px;
 }
 .ctrl-hint.is-touch .ctrl-head { padding: 8px 8px 7px 16px; }
-.ctrl-hint.is-touch .ctrl-items { grid-template-columns: 1fr; }
-.ctrl-hint.is-touch .ctrl-item {
-  flex-direction: row;
-  gap: 12px;
-  padding: 8px 18px 8px 10px;
-  text-align: left;
-}
-.ctrl-hint.is-touch .ctrl-item + .ctrl-item { border-left: 0; border-top: 1px solid var(--ch-line); }
-.ctrl-hint.is-touch .ctrl-key { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.ctrl-hint.is-touch .ctrl-item { gap: 12px; padding: 9px 18px 9px 12px; }
+.ctrl-hint.is-touch .ctrl-key { width: 36px; height: 36px; border-radius: 10px; }
 .ctrl-hint.is-touch .ctrl-action { font-size: 15px; }
-.ctrl-hint.is-touch .ctrl-sub { margin-left: auto; padding-left: 20px; font-size: 15px; }
+.ctrl-hint.is-touch .ctrl-sub { font-size: 15px; }
 @media (prefers-reduced-motion: reduce) {
   .ctrl-hint, .ctrl-hint.is-visible { transform: translateX(-50%); transition: opacity 200ms ease, visibility 0s linear 200ms; }
   .ctrl-hint.is-visible { transition: opacity 200ms ease, visibility 0s; }
