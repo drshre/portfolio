@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import ListLoader from "./list-loader";
 
 export const metadata: Metadata = {
-  title: "Shreyas Parat, Design Engineer",
+  title: "Shreyas Parat",
   description:
-    "Design engineer in Los Angeles. Mechanical engineer turned product builder: GM patents, shipped iOS apps, and tools for Toyota, Fender and more.",
+    "Designer, engineer, and problem solver in Los Angeles. Mechanical engineer turned product builder: GM patents, shipped iOS apps, and tools for Toyota, Fender and more.",
 };
 
 // The list view: the same about and project pages as the meadow, with no 3D scene.

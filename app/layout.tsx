@@ -3,20 +3,20 @@ import "./globals.css";
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.shreyasparat.com"),
-  title: "Shreyas Parat, Design Engineer",
+  title: "Shreyas Parat",
   description:
-    "Design engineer in Los Angeles. Mechanical engineer turned product builder: GM patents, shipped iOS apps, and tools for Toyota, Fender and more.",
+    "Designer, engineer, and problem solver in Los Angeles. Mechanical engineer turned product builder: GM patents, shipped iOS apps, and tools for Toyota, Fender and more.",
   openGraph: {
-    title: "Shreyas Parat, Design Engineer",
-    description: "Design engineer in Los Angeles. Seven shipped and in-progress products in a 3D meadow.",
+    title: "Shreyas Parat",
+    description: "Designer, engineer, and problem solver in Los Angeles. Seven shipped and in-progress products in a 3D meadow.",
     type: "website",
     url: "/",
     siteName: "Shreyas Parat",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Shreyas Parat, Design Engineer",
-    description: "Design engineer in Los Angeles. Seven shipped and in-progress products in a 3D meadow.",
+    title: "Shreyas Parat",
+    description: "Designer, engineer, and problem solver in Los Angeles. Seven shipped and in-progress products in a 3D meadow.",
   },
 };
 

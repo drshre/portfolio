@@ -1088,7 +1088,7 @@ function renderProps() {
     props.innerHTML = `
       <div class="box">
         <h3>About</h3>
-        <p class="q">I'm a design engineer who builds the answers to <i>what if</i>.</p>
+        <p class="q">I'm a designer, engineer, and problem solver who builds the answers to <i>what if</i>.</p>
       </div>
       <div class="box">
         <h3>Get around</h3>
@@ -1115,7 +1115,6 @@ function renderProps() {
       <p class="q">${p.q}</p>
       <p class="ans"><b>${p.name}</b>, ${d.answer}</p>
       <div class="field"><span class="k">Status</span><span class="v txt">${p.status}</span></div>
-      <div class="field"><span class="k">Role</span><span class="v txt">${p.role}</span></div>
       <div class="field"><span class="k">Built with</span><span class="v txt">${p.built}</span></div>
     </div>
     <div class="box">
@@ -1524,7 +1523,6 @@ function renderLocalPanel() {
     </div>
     <div class="box">
       <div class="field"><span class="k">Status</span><span class="v txt">${p.status}</span></div>
-      <div class="field"><span class="k">Role</span><span class="v txt">${p.role}</span></div>
       <div class="field"><span class="k">Built with</span><span class="v txt">${p.built}</span></div>
     </div>`;
   if (ws === "modeling") body = `
