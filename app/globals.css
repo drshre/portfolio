@@ -497,6 +497,8 @@ body { background: var(--horizon); }
   transform: translateY(6px);
 }
 .ctrl-item + .ctrl-item { border-top: 1px solid var(--ch-line); }
+/* Last row: extra room for the keycap's 3px drop edge and the card's rounded corners */
+.ctrl-item:last-child { padding-bottom: 17px; } /* 14px side inset + 3px keycap edge */
 .ctrl-hint.is-visible .ctrl-item { animation: ctrl-in 380ms var(--ease-out) forwards; animation-delay: calc(180ms + var(--i) * 70ms); }
 @keyframes ctrl-in { to { opacity: 1; transform: none; } }
 
@@ -555,11 +557,12 @@ body { background: var(--horizon); }
 /* Touch: sitting low in the viewport with slightly larger touch-friendly targets */
 .ctrl-hint.is-touch {
   bottom: calc(18px + env(safe-area-inset-bottom));
-  border-radius: 18px;
+  border-radius: 22px;  /* concentric: 10px key radius + 12px inset */
   min-width: 248px;
 }
 .ctrl-hint.is-touch .ctrl-head { padding: 8px 8px 7px 16px; }
 .ctrl-hint.is-touch .ctrl-item { gap: 12px; padding: 9px 18px 9px 12px; }
+.ctrl-hint.is-touch .ctrl-item:last-child { padding-bottom: 15px; } /* 12px side inset + 3px keycap edge */
 .ctrl-hint.is-touch .ctrl-key { width: 36px; height: 36px; border-radius: 10px; }
 .ctrl-hint.is-touch .ctrl-action { font-size: 15px; }
 .ctrl-hint.is-touch .ctrl-sub { font-size: 15px; }
