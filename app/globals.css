@@ -463,7 +463,7 @@ body { background: var(--horizon); }
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 10px 10px 8px 22px;
+  padding: 10px 10px 8px 14px;  /* left matches .ctrl-item so the title lines up with the keycaps */
   border-bottom: 1px solid var(--ch-line);
 }
 .ctrl-title { font: 400 13px/1 "Lilita One", system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; color: var(--ch-accent); transition: color 600ms ease; }
@@ -560,7 +560,7 @@ body { background: var(--horizon); }
   border-radius: 22px;  /* concentric: 10px key radius + 12px inset */
   min-width: 248px;
 }
-.ctrl-hint.is-touch .ctrl-head { padding: 8px 8px 7px 16px; }
+.ctrl-hint.is-touch .ctrl-head { padding: 8px 8px 7px 12px; }
 .ctrl-hint.is-touch .ctrl-item { gap: 12px; padding: 9px 18px 9px 12px; }
 .ctrl-hint.is-touch .ctrl-item:last-child { padding-bottom: 15px; } /* 12px side inset + 3px keycap edge */
 .ctrl-hint.is-touch .ctrl-key { width: 36px; height: 36px; border-radius: 10px; }
