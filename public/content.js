@@ -231,9 +231,9 @@ const LAYOUTS = {
     ["hook", 8, 4, "acc2"], ["premise", 4, 4, "acc"],
     ["s1", 3, 6, "shot"], ["b1", 6, 3], ["s2", 3, 6, "shot"],
     ["b2", 6, 3, "ink"],
-    ["s3", 3, 6, "shot"], ["anim", 9, 6, "ink"],
-    ["hero", 8, 5], ["facts", 4, 3], ["link", 4, 2, "acc"],
-    ["ask", 12, 2], ["b3", 12, 2]
+    ["s3", 3, 6, "shot"], ["anim", 3, 6, "shot"], ["hero", 6, 6],
+    ["facts", 4, 3], ["link", 4, 3, "acc"], ["ask", 4, 3],
+    ["b3", 12, 2]
   ],
   estimator: [
     ["hook", 7, 4, "acc2"], ["premise", 5, 4, "acc"],
@@ -350,6 +350,8 @@ function sheetHTML(p) {
     const t = tiles[key] && tiles[key]();
     if (!t) return "";
     if (key === lone) t.cls += " t-lone";
+    // A phone screenshot (or phone-framed animatic) never goes wider than 4 columns, whatever slot it lands in.
+    if (!web && /\bt-screen\b/.test(t.cls)) cols = Math.min(cols, 4);
     return `<div class="bt ${t.cls} tone-${t.tone || toneFor(key, tone)}" style="--c:${cols};--r:${rows}">${t.html}</div>`;
   }).join("");
 

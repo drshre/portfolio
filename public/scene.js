@@ -34,9 +34,9 @@ controls.dampingFactor = 0.09;
 controls.minDistance = 2.5;
 controls.maxDistance = 32;
 controls.maxPolarAngle = Math.PI * 0.43;
-// map-style: primary drag pans across the meadow, secondary (two-finger click / right drag) orbits
-controls.mouseButtons = { LEFT: THREE.MOUSE.PAN, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.ROTATE };
-controls.touches = { ONE: THREE.TOUCH.PAN, TWO: THREE.TOUCH.DOLLY_ROTATE };
+// viewer-style: drag orbits, scroll / pinch zooms, right-drag / two-finger drag pans
+controls.mouseButtons = { LEFT: THREE.MOUSE.ROTATE, MIDDLE: THREE.MOUSE.DOLLY, RIGHT: THREE.MOUSE.PAN };
+controls.touches = { ONE: THREE.TOUCH.ROTATE, TWO: THREE.TOUCH.DOLLY_PAN };
 controls.screenSpacePanning = false;
 controls.update();
 
@@ -1909,21 +1909,37 @@ window.__dbg = { THREE, camera, controls, objects, scene };
     '<rect class="' + (part === 's' ? 'hl' : '') + '" x="9.4" y="5" width="3.2" height="6" rx="1.6" fill="currentColor" opacity="' + (part === 's' ? '1' : '.35') + '"/>' +
     '</svg>';
   const CHECK = '<svg class="ctrl-check" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
-  const steps = [
-    ['click', 'l', 'Click',      'an object', ''],
-    ['drag',  'l', 'Drag',       'to pan',    'h'],
-    ['spin',  'r', 'Right-drag', 'to spin',   ''],
-    ['zoom',  's', 'Scroll',     'to zoom',   'v'],
+  // Touch glyphs (22×22): one finger drag, pinch, two-finger drag
+  const T = (kind) => {
+    const svg = (body) => '<svg class="ctrl-mouse" viewBox="0 0 22 22" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + body + '</svg>';
+    if (kind === 'tap') return svg('<circle class="hl" cx="11" cy="11" r="3.2" fill="currentColor" stroke="none"/><circle cx="11" cy="11" r="7.4" opacity=".45"/>');
+    if (kind === 'drag') return svg('<circle class="hl" cx="11" cy="11" r="3.2" fill="currentColor" stroke="none"/><path d="M5 11H1.8M3.6 9.2 1.8 11l1.8 1.8M17 11h3.2M18.4 9.2l1.8 1.8-1.8 1.8"/>');
+    if (kind === 'pinch') return svg('<circle class="hl" cx="8" cy="14" r="2.8" fill="currentColor" stroke="none"/><circle class="hl" cx="14" cy="8" r="2.8" fill="currentColor" stroke="none"/><path d="M5.2 16.8 2.4 19.6M2.4 16.4v3.2h3.2M16.8 5.2l2.8-2.8M16.4 2.4h3.2v3.2"/>');
+    return svg('<circle class="hl" cx="7.5" cy="15" r="2.8" fill="currentColor" stroke="none"/><circle class="hl" cx="14.5" cy="15" r="2.8" fill="currentColor" stroke="none"/><path d="M4 6.5h14M6 4.5l-2 2 2 2M16 4.5l2 2-2 2"/>');
+  };
+  const touch = MOBILE || matchMedia('(pointer: coarse)').matches;
+  // [id, glyph, action, result, nudge]
+  const steps = touch ? [
+    ['click', T('tap'),   'Tap',         'Open',  ''],
+    ['orbit', T('drag'),  'Drag',        'Orbit', 'h'],
+    ['zoom',  T('pinch'), 'Pinch',       'Zoom',  'p'],
+    ['pan',   T('two'),   'Two fingers', 'Pan',   'h'],
+  ] : [
+    ['click', M('l'), 'Click',      'an object', ''],
+    ['orbit', M('l'), 'Drag',       'to orbit', 'h'],
+    ['zoom',  M('s'), 'Scroll',     'to zoom',  'v'],
+    ['pan',   M('r'), 'Right-drag', 'to pan',   'h'],
   ];
+  if (touch) hint.classList.add('is-touch');
   hint.innerHTML =
     '<div class="ctrl-head"><span class="ctrl-title">Controls</span>' +
     '<span class="ctrl-count" aria-live="polite"><b>0</b>/' + steps.length + '</span>' +
     '<button type="button" class="ctrl-close" aria-label="Dismiss controls">' +
     '<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
     '</button></div><div class="ctrl-items">' +
-    steps.map(([id, part, action, sub, dir], i) =>
+    steps.map(([id, glyph, action, sub, dir], i) =>
       '<span class="ctrl-item" data-step="' + id + '" style="--i:' + i + '">' +
-      '<span class="ctrl-key' + (dir ? ' move-' + dir : '') + '">' + M(part) + CHECK + '</span>' +
+      '<span class="ctrl-key' + (dir ? ' move-' + dir : '') + '">' + glyph + CHECK + '</span>' +
       '<span class="ctrl-action">' + action + '</span><span class="ctrl-sub">' + sub + '</span></span>').join('') +
     '</div>';
 
@@ -1938,25 +1954,58 @@ window.__dbg = { THREE, camera, controls, objects, scene };
   };
 
   // Watch what the visitor actually does on the canvas
-  let down = null;
-  canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, b: e.button, moved: false }; });
-  canvas.addEventListener('pointermove', e => {
-    if (!down || down.moved) return;
-    if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) {
-      down.moved = true;
-      complete(down.b === 2 ? 'spin' : 'drag');
-    }
-  });
-  canvas.addEventListener('pointerup', () => {
-    if (down && !down.moved && down.b === 0) {
-      setTimeout(() => {
-        const sheet = document.getElementById('sheet');
-        if (selected || (sheet && sheet.classList.contains('is-open'))) complete('click');
-      }, 60);
-    }
-    down = null;
-  });
-  canvas.addEventListener('wheel', () => complete('zoom'), { passive: true });
+  if (touch) {
+    // track live touches: one finger moving = orbit; two fingers spreading = zoom, moving together = pan
+    const pts = new Map();
+    let two = null;
+    const pair = () => { const [a, b] = [...pts.values()]; return { d: Math.hypot(a.x - b.x, a.y - b.y), mx: (a.x + b.x) / 2, my: (a.y + b.y) / 2 }; };
+    canvas.addEventListener('pointerdown', e => {
+      pts.set(e.pointerId, { x: e.clientX, y: e.clientY, x0: e.clientX, y0: e.clientY });
+      two = pts.size === 2 ? pair() : null;
+    });
+    canvas.addEventListener('pointermove', e => {
+      const p = pts.get(e.pointerId); if (!p) return;
+      p.x = e.clientX; p.y = e.clientY;
+      if (pts.size === 1) { if (Math.hypot(p.x - p.x0, p.y - p.y0) > 12) complete('orbit'); }
+      else if (pts.size === 2 && two) {
+        const now = pair();
+        if (Math.abs(now.d - two.d) > 24) complete('zoom');
+        if (Math.hypot(now.mx - two.mx, now.my - two.my) > 24) complete('pan');
+      }
+    });
+    const up = e => {
+      const p = pts.get(e.pointerId);
+      if (e.type === 'pointerup' && p && pts.size === 1 && Math.hypot(p.x - p.x0, p.y - p.y0) <= 12) {
+        setTimeout(() => {
+          const sheet = document.getElementById('sheet');
+          if (selected || (sheet && sheet.classList.contains('is-open'))) complete('click');
+        }, 60);
+      }
+      pts.delete(e.pointerId); two = pts.size === 2 ? pair() : null;
+    };
+    canvas.addEventListener('pointerup', up);
+    canvas.addEventListener('pointercancel', up);
+  } else {
+    let down = null;
+    canvas.addEventListener('pointerdown', e => { down = { x: e.clientX, y: e.clientY, b: e.button, moved: false }; });
+    canvas.addEventListener('pointermove', e => {
+      if (!down || down.moved) return;
+      if (Math.hypot(e.clientX - down.x, e.clientY - down.y) > 12) {
+        down.moved = true;
+        if (down.b === 0) complete('orbit'); else if (down.b === 2) complete('pan');
+      }
+    });
+    canvas.addEventListener('pointerup', () => {
+      if (down && !down.moved && down.b === 0) {
+        setTimeout(() => {
+          const sheet = document.getElementById('sheet');
+          if (selected || (sheet && sheet.classList.contains('is-open'))) complete('click');
+        }, 60);
+      }
+      down = null;
+    });
+    canvas.addEventListener('wheel', () => complete('zoom'), { passive: true });
+  }
 
   hint.querySelector('.ctrl-close').addEventListener('click', () => {
     hint.classList.remove('is-visible');

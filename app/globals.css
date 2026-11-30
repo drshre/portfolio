@@ -422,7 +422,7 @@ body { background: var(--horizon); }
   .pd-ask a { font-size: 17px; }
 }
 
-/* ---------- Controls card — game-style tutorial prompts, in the project page palette (desktop only) ---------- */
+/* ---------- Controls card — game-style tutorial prompts, in the project page palette (row layout on touch) ---------- */
 .ctrl-hint {
   --ch-bg: var(--pd-bg);
   --ch-ink: var(--pd-ink);
@@ -484,7 +484,7 @@ body { background: var(--horizon); }
 .ctrl-close:focus-visible { outline: 2px solid var(--ch-accent); outline-offset: 1px; }
 @media (hover: hover) and (pointer: fine) { .ctrl-close:hover { color: var(--ch-ink); } }
 
-.ctrl-items { display: grid; grid-template-columns: repeat(4, minmax(104px, 1fr)); }  /* equal columns, sized to the widest label */
+.ctrl-items { display: grid; grid-template-columns: repeat(var(--ctrl-n, 4), minmax(104px, 1fr)); }  /* equal columns, sized to the widest label */
 .ctrl-item {
   display: flex;
   flex-direction: column;
@@ -547,12 +547,32 @@ body { background: var(--horizon); }
   --ch-shadow: 0 1px 0 rgba(170, 190, 255, 0.08) inset, 0 14px 36px -12px rgba(0, 4, 25, 0.7);
 }
 .ctrl-title, .ctrl-count, .ctrl-count b, .ctrl-action, .ctrl-sub, .ctrl-items, .ctrl-item, .ctrl-head { transition-property: color, border-color, opacity, transform; }
-@media (max-width: 860px) { .ctrl-hint { display: none; } }
+.ctrl-key.move-p .ctrl-mouse { animation: ctrl-nudge-p 1.6s ease-in-out infinite; }
+@keyframes ctrl-nudge-p { 0%, 100% { transform: scale(0.86); } 50% { transform: scale(1.08); } }
+
+/* Touch: compact stacked rows (gesture · result), sitting low in the viewport */
+.ctrl-hint.is-touch {
+  bottom: calc(18px + env(safe-area-inset-bottom));
+  border-radius: 18px;
+  min-width: 248px;
+}
+.ctrl-hint.is-touch .ctrl-head { padding: 8px 8px 7px 16px; }
+.ctrl-hint.is-touch .ctrl-items { grid-template-columns: 1fr; }
+.ctrl-hint.is-touch .ctrl-item {
+  flex-direction: row;
+  gap: 12px;
+  padding: 8px 18px 8px 10px;
+  text-align: left;
+}
+.ctrl-hint.is-touch .ctrl-item + .ctrl-item { border-left: 0; border-top: 1px solid var(--ch-line); }
+.ctrl-hint.is-touch .ctrl-key { width: 32px; height: 32px; border-radius: 9px; flex: none; }
+.ctrl-hint.is-touch .ctrl-action { font-size: 15px; }
+.ctrl-hint.is-touch .ctrl-sub { margin-left: auto; padding-left: 20px; font-size: 15px; }
 @media (prefers-reduced-motion: reduce) {
   .ctrl-hint, .ctrl-hint.is-visible { transform: translateX(-50%); transition: opacity 200ms ease, visibility 0s linear 200ms; }
   .ctrl-hint.is-visible { transition: opacity 200ms ease, visibility 0s; }
   .ctrl-hint.is-visible .ctrl-item { animation: none; opacity: 1; transform: none; }
-  .ctrl-mouse .hl, .ctrl-key .ctrl-mouse, .ctrl-item.is-done .ctrl-key { animation: none !important; }
+  .ctrl-mouse .hl, .ctrl-key .ctrl-mouse, .ctrl-key.move-p .ctrl-mouse, .ctrl-item.is-done .ctrl-key { animation: none !important; }
 }
 
 /* ---------- Mobile meadow project strip ---------- */
