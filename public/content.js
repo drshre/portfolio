@@ -131,7 +131,10 @@ const ASSETS = {
     animatic: null, screens: shots("outlandish", ["Trail details for 4S10 East Indian Creek, with clearance and surface at a glance", "Marking trail conditions: rocky, narrow, mud, steep and more", "A 19.6-mile route highlighted across the San Bernardino National Forest"]) },
   allora:     { hero: null, animatic: "/animatics/allora.mp4", screens: shots("allora", ["The 24-hour dial, showing alarms at 6:20 and 6:30 AM and the time until wake-up", "Alarm Schedules: Call, Work and Weekend, each switched on or off as a set", "The red-shifted minute grid for picking an alarm time in the dark"]) },
   starling:   { hero: null, animatic: "/animatics/starling.mp4", screens: shots("starling", ["A hand-painted Grey-headed Canary-flycatcher, today's bird", "Jump to Day: a calendar with a different bird for each day", "The hand-drawn keypad for adding alarms to a schedule"]) },
-  estimator:  { hero: "/animatics/estimator.mp4", screens: [], animatic: null }, // landscape web demo, so it plays in the hero tile
+  estimator:  { hero: "/animatics/estimator.mp4", animatic: null, // landscape web demo, so it plays in the hero tile
+    screens: shots("estimator", ["The welcome card: a ballpark timeline and budget in minutes, no RFP required", "Mid-conversation, answering with quick-tap replies", "The finished timeline at full width, with the Development milestone opened up", "Similar projects the studio has delivered, backing up the estimate"])
+      .concat([{ src: "/screens/estimator-5.webp", alt: "On a phone: the estimate being prepared, with a progress bar under the chat", phone: true },
+               { src: "/screens/estimator-6.webp", alt: "On a phone: optional add-ons like multi-language support, ready to add to the brief", phone: true }]) },
   stash:      { hero: null, animatic: "/animatics/stash.mp4", screens: shots("stash", ["The keyboard opens with the app, ready to capture a thought", "Double-tap a note to highlight it", "Photos stacked in the stream, and a note crossed out with a swipe"]) },
   nella:      { hero: null, animatic: "/animatics/nella.mp4", screens: shots("nella", ["Choosing a character: Astro the Gentle Fox", "Building a new character, Mad Libs style: Scout the Mischievous Koala", "The story read aloud word by word, with the character and setting above"]) },
   annie:      { hero: null, animatic: "/animatics/annie.mp4", screens: shots("annie", ["October's spending as a spoke diagram, one spoke per day", "Logging a $61.72 purchase by hand", "The year at a glance, one spoke per month"]) }
@@ -186,13 +189,13 @@ function caseFor(p) {
 /* ---------- Project pages: a bento grid, composed differently for each project ----------
    A layout is a list of [tile, columns, rows, tone] on a 12-column grid (rows are 88px and grow to fit text).
    Tiles with nothing to show are skipped and the grid packs densely, so a layout survives an empty beat or a missing link.
-   Tiles: hook, premise, facts, hero, b1–b3 (beats), s1–s4 (screens), anim, ask, link, sketch (Allora only, not in its layout).
+   Tiles: hook, premise, facts, hero, b1–b3 (beats), s1–s6 (screens), anim, ask, link, sketch (Allora only, not in its layout).
    Tones: card (default), acc (project colour), acc2 (secondary colour, color2), shot (warm neutral behind screenshots), ink (dark), tint (pale project colour), line (no fill).
    Fixed tones (TONE_RULES): the premise is always the project colour so the explanation stands out,
    the "what if" hook is always the secondary colour, screenshot tiles are always a warm neutral (shot) so nothing
    colours how the screenshots read, and the beats (feature tiles) are never the project colour.
    These win over whatever tone a layout gives them. */
-const TONE_RULES = { premise: "acc", hook: "acc2", s1: "shot", s2: "shot", s3: "shot", s4: "shot" };
+const TONE_RULES = { premise: "acc", hook: "acc2", s1: "shot", s2: "shot", s3: "shot", s4: "shot", s5: "shot", s6: "shot" };
 // Feature tiles (beats) never sit on the project colour, so the premise stays the one primary tile that stands out.
 const toneFor = (key, tone) => TONE_RULES[key] || (/^b\d$/.test(key) && tone === "acc" ? "card" : tone) || "card";
 const LAYOUTS = {
@@ -239,7 +242,11 @@ const LAYOUTS = {
     ["hook", 7, 4, "acc2"], ["premise", 5, 4, "acc"],
     ["hero", 12, 6],
     ["b1", 4, 3, "ink"], ["b2", 4, 3], ["b3", 4, 3, "line"],
-    ["s1", 8, 5, "shot"], ["facts", 4, 3], ["link", 4, 2, "line"],
+    ["facts", 4, 3],
+    ["s1", 6, 4, "shot"], ["s2", 6, 4, "shot"],
+    ["s5", 3, 5, "shot"], ["s3", 9, 5, "shot"],
+    ["s4", 9, 5, "shot"], ["s6", 3, 5, "shot"],
+    ["link", 12, 2, "line"],
     ["anim", 12, 5, "ink"], ["ask", 12, 2]
   ],
   starling: [
@@ -302,8 +309,10 @@ function sheetHTML(p) {
   const mail = t => `mailto:shreyas.parat@gmail.com?subject=${encodeURIComponent(`${p.name}: ${t}`)}`;
   const label = () => ""; // tile eyebrows removed
 
+  // On a web project a screenshot can still be a phone capture ({ src, alt, phone: true }): it gets the phone frame.
+  const isPhone = k => !web || !!(a.screens && a.screens[k] && a.screens[k].phone);
   const screen = k => {
-    if (!web) return `<div class="bt-phone">${media(a.screens && a.screens[k], "img", `Screen ${k + 1}`, "1179 × 2556")}</div>`;
+    if (isPhone(k)) return `<div class="bt-phone">${media(a.screens && a.screens[k], "img", `Screen ${k + 1}`, "1179 × 2556")}</div>`;
     return `<div class="bt-browser"><i aria-hidden="true"></i><div>${media(a.screens && a.screens[k], "img", `Screen ${k + 1}`, "2400 × 1500")}</div></div>`;
   };
   const beat = k => {
@@ -311,7 +320,7 @@ function sheetHTML(p) {
     if (!b) return null;
     const n = String(k + 1).padStart(2, "0");
     return { cls: b.b ? "t-beat" : "t-beat t-statement",
-      html: `${label(n)}${b.h ? `<h3>${esc(b.h)}</h3>` : ""}${b.b ? `<p>${esc(b.b)}</p>` : ""}` };
+      html: `${label(n)}${b.h ? `<h3>${esc(b.h)}</h3>` : ""}${b.b ? b.b.split(/\n\s*\n/).map(t => `<p>${esc(t.trim())}</p>`).join("") : ""}` };
   };
   const tiles = {
     hook: () => ({ cls: "t-hook", html: `${a.icon ? `<img class="bt-icon" src="${a.icon}" alt="${esc(p.name)} app icon" width="56" height="56">` : ""}${label(esc(p.name))}<h1 class="pd-q">${whatIf(p.q)}</h1>` }),
@@ -323,10 +332,13 @@ function sheetHTML(p) {
     p1: () => a.photos && a.photos[0] ? { cls: "t-media", html: media(a.photos[0], "img") } : null,
     p2: () => a.photos && a.photos[1] ? { cls: "t-media", html: media(a.photos[1], "img") } : null,
     b1: () => beat(0), b2: () => beat(1), b3: () => beat(2),
-    s1: () => ({ cls: web ? "t-screen t-web" : "t-screen", html: screen(0) }),
-    s2: () => ({ cls: web ? "t-screen t-web" : "t-screen", html: screen(1) }),
-    s3: () => ({ cls: web ? "t-screen t-web t-s3" : "t-screen t-s3", html: screen(2) }),
-    s4: () => ({ cls: web ? "t-screen t-web" : "t-screen", html: screen(3) }),
+    s1: () => ({ cls: isPhone(0) ? "t-screen" : "t-screen t-web", html: screen(0) }),
+    s2: () => ({ cls: isPhone(1) ? "t-screen" : "t-screen t-web", html: screen(1) }),
+    s3: () => ({ cls: isPhone(2) ? "t-screen t-s3" : "t-screen t-web t-s3", html: screen(2) }),
+    s4: () => ({ cls: isPhone(3) ? "t-screen" : "t-screen t-web", html: screen(3) }),
+    // s5 and s6 only show when there's a fifth or sixth screenshot (the Estimator's phone captures)
+    s5: () => a.screens && a.screens[4] ? { cls: isPhone(4) ? "t-screen" : "t-screen t-web", html: screen(4) } : null,
+    s6: () => a.screens && a.screens[5] ? { cls: isPhone(5) ? "t-screen" : "t-screen t-web", html: screen(5) } : null,
     // With a video, the animatic is a screen recording in the same phone frame as the screenshots, so it sizes like one.
     anim: () => !a.animatic && /\.mp4$/.test(a.hero || "") ? null // the demo video already plays in the hero tile
       : a.animatic ? { cls: "t-screen t-animv", tone: "shot", html: `<div class="bt-phone"><video src="${a.animatic}" poster="${a.animatic.replace(/\.mp4$/, ".jpg")}" autoplay muted loop playsinline preload="auto" aria-label="${esc(p.name)} animatic"></video></div>` }
@@ -351,7 +363,7 @@ function sheetHTML(p) {
     if (!t) return "";
     if (key === lone) t.cls += " t-lone";
     // A phone screenshot (or phone-framed animatic) never goes wider than 4 columns, whatever slot it lands in.
-    if (!web && /\bt-screen\b/.test(t.cls)) cols = Math.min(cols, 4);
+    if (/\bt-screen\b/.test(t.cls) && !/\bt-web\b/.test(t.cls)) cols = Math.min(cols, 4);
     return `<div class="bt ${t.cls} tone-${t.tone || toneFor(key, tone)}" style="--c:${cols};--r:${rows}">${t.html}</div>`;
   }).join("");
 

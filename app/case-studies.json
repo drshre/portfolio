@@ -15,6 +15,20 @@
     "hook": "What if a map was designed for browsing?",
     "premise": "When you don't know what exactly to search for, the Outlandish map helps you find wild spaces and places at a glance. ",
     "animatic": "tracking a pre-planned track, then adding a marker",
+    "photos": [
+      {
+        "id": "f18ab0ab71ccf4d6fa07eb984b2388f1",
+        "caption": "Trail details at a glance"
+      },
+      {
+        "id": "bc13fc6bce08f3d2b86a393a527ebf4e",
+        "caption": "Marking trail conditions"
+      },
+      {
+        "id": "f20ca4a4ac90da0ac653bfd759c08ee7",
+        "caption": "Planning a route"
+      }
+    ],
     "beats": [
       {
         "h": "WYSIWYG",
@@ -33,7 +47,7 @@
       "why there's no image sharing",
       "planning a route in the app"
     ],
-    "updatedAt": "2026-11-24T01:08:23.481Z"
+    "updatedAt": "2026-11-24T23:38:23.798Z"
   },
   {
     "id": "annie",
@@ -51,6 +65,20 @@
     "hook": "What if you budgeted the way you count calories?",
     "premise": "Budgeting apps treat the month as one big number, and nobody can keep a whole month in mind on a Tuesday. Annie makes each day count, with the month always in view.",
     "animatic": "The spokes diagram filling in day by day",
+    "photos": [
+      {
+        "id": "89fb1fe3feaef9215915c080be33bb07",
+        "caption": "Each day is a spoke"
+      },
+      {
+        "id": "3b1d6cd64defbabf6c77d4bf8a288aca",
+        "caption": "Logging a purchase by hand"
+      },
+      {
+        "id": "476bd1b26eebea44e22a9869bfeb3a6c",
+        "caption": "The year at a glance"
+      }
+    ],
     "beats": [
       {
         "h": "One day at a time",
@@ -87,6 +115,20 @@
     "hook": "What if you could trust that you set the right alarms?",
     "premise": "Setting the right alarms is a very important, high pressure, ritual we all undertake every night. So why is it still so common to set the wrong alarm, sleep through them, or need to double-check them over and over again?",
     "animatic": "turning on a schedule, then seeing the alarms turn on + time-until-alarm sweep",
+    "photos": [
+      {
+        "id": "af6353c5c57dae0122e5b2cd5ae08ad9",
+        "caption": "A 24-hour dial, with time until wake-up"
+      },
+      {
+        "id": "21375fd3794d3b8f38bac0b3d6de5113",
+        "caption": "Schedules switch alarms on in groups"
+      },
+      {
+        "id": "fe8caa91141fe4e68fadcaf4360dd9b5",
+        "caption": "Picking minutes, red-shifted for the dark"
+      }
+    ],
     "beats": [
       {
         "h": "Never mix up AM/PM again",
@@ -123,6 +165,20 @@
     "hook": "What if you could wake up to a different birdsong each morning?",
     "premise": "I won't make any \"early bird\" puns, but there's something truly wonderful and primal about waking up to the sounds of birdsong in the morning. ",
     "animatic": "sketching in a bird",
+    "photos": [
+      {
+        "id": "9b7ad9beeedc5916f8e52b51368a6d67",
+        "caption": "A different bird for every day"
+      },
+      {
+        "id": "5ae02e9e7c82ef7edcd7a7d19d17b61d",
+        "caption": "Each photo, repainted by hand"
+      },
+      {
+        "id": "dd37d5af49adff45f3fe9b6dba418ad9",
+        "caption": "Setting alarms into a schedule"
+      }
+    ],
     "beats": [
       {
         "h": "Sourcing the content",
@@ -159,6 +215,20 @@
     "hook": "What if taking a note was as easy as scribbling on a Post-It?",
     "premise": "Nearly every notes app out there is just a de-contented word processor. They follow the classic document and folder structure. They make you figure out where a note should go before you even take the note.\n\nNot Stash.",
     "animatic": "opening the app, simultaneously auto-opening the keyboard",
+    "photos": [
+      {
+        "id": "51be2f162a98232d04996080c2169aaf",
+        "caption": "Auto-open keyboard"
+      },
+      {
+        "id": "3a3f4927ac69873b316c9fd7aae87cc7",
+        "caption": "Double-tap to highlight"
+      },
+      {
+        "id": "db35b850ef40821a9e45ff7f0c039051",
+        "caption": "Swipe right to cross out"
+      }
+    ],
     "beats": [
       {
         "h": "Auto-open keyboard",
@@ -183,26 +253,77 @@
     "id": "pmwpg9f87",
     "name": "Nella",
     "order": 5,
-    "ready": false,
+    "ready": true,
     "color": "#9747FF",
     "color2": "#D5B5FF",
     "color3": "#FFFFFF",
-    "role": "Designer ",
+    "role": "Lead Designer",
     "years": "2024",
     "platform": "iOS",
     "stack": "",
     "status": "App Store",
-    "hook": "What if you could create bedtime stories with your little ones?",
+    "hook": "What if you never ran out of stories to tell?",
     "premise": "",
     "animatic": "",
-    "beats": [
+    "photos": [
       {
-        "h": "Once upon a time...",
-        "b": ""
+        "id": "8b73b3961cd263133ff545a32481529d",
+        "caption": "Choosing a character"
       },
       {
-        "h": "Everyone loves Mad Libs",
-        "b": ""
+        "id": "ee8d9245c4b27a36d674727cc3c5c10d",
+        "caption": "Building a character, Mad Libs style"
+      },
+      {
+        "id": "da4b9e550011eea27999d109d531bbb8",
+        "caption": "The story, read together"
+      }
+    ],
+    "beats": [
+      {
+        "h": "Parents and Children Co-Creating",
+        "b": "The experience was designed to foster connection during the creation process, not to outsource parenting to your phone.\n"
+      },
+      {
+        "h": "Favorite Characters, Settings, and Themes",
+        "b": "Kids can get fixated on specific subjects and only want to read about that - stories about puppies, or space, or dinosaurs, or music. Nella needed to be able to tell a child \"another story about [fill in the blank].\""
+      },
+      {
+        "h": "Imaginative and Playful Imagery",
+        "b": "With custom and infinite stories came custom and infinite imagery. Bright colors and big images were a must for this audience."
+      }
+    ],
+    "ask": [
+      "how I came up with the name & brand for Nella",
+      "how I became an expert on privacy laws regarding apps for children"
+    ],
+    "updatedAt": "2026-11-30T17:17:50.905Z"
+  },
+  {
+    "id": "pmwpg8y4h",
+    "name": "Project Estimator",
+    "order": 6,
+    "ready": true,
+    "color": "",
+    "color2": "",
+    "color3": "",
+    "role": "Design Engineer",
+    "years": "2026",
+    "platform": "Web",
+    "stack": "Claude Code, Vercel, AWS",
+    "status": "Live",
+    "hook": "What if you could know how long your website redesign could take?",
+    "premise": "What started as a way to make the studio's life easier quickly turned into how to make our potential clients' lives easier.",
+    "animatic": "",
+    "photos": [],
+    "beats": [
+      {
+        "h": "No one likes to wait",
+        "b": "\nBefore now, the only way to get answers was to send inquiries, emails, and RFPs and wait with bated breath.\n\nNow, you can get an estimate in minutes, without any wait.\n\nWe've connected AI to over a decade of our project SOWs, Gantt charts, meeting notes, post-mortems, and, yes, even timesheets to see if we can give you those answers up front without talking to an agency salesperson. "
+      },
+      {
+        "h": "The timeline is the kicker",
+        "b": "When a buyer is shopping for a service provider, they're trying to answer three questions – do we have the capabilities, can we do it within the budget, and can we do it within the necessary timeframe?\n\nCapabilities are proven by case studies. Budgets can flex and scope of work can shift. But timeline and launch dates are set in stone. \n\nSo, the focus of the project became estimating a project's timeline and milestones to give clients the best idea of what working with us would actually look like. "
       },
       {
         "h": "",
@@ -210,45 +331,9 @@
       }
     ],
     "ask": [
-      "how I came up with the name & brand for Nella",
-      ""
-    ],
-    "updatedAt": "2026-11-24T01:12:17.164Z"
-  },
-  {
-    "id": "pmwpg8y4h",
-    "name": "Project Estimator",
-    "order": 6,
-    "ready": false,
-    "color": "#000000",
-    "color2": "#3A3A3A",
-    "color3": "#FFFFFF",
-    "role": "Design Engineer",
-    "years": "2026",
-    "platform": "Web",
-    "stack": "Claude Code, Vercel, AWS",
-    "status": "Live",
-    "hook": "What if you and a vendor could evaluate each other at the same time?",
-    "premise": "",
-    "animatic": "",
-    "beats": [
-      {
-        "h": "Contact forms feel like black holes",
-        "b": ""
-      },
-      {
-        "h": "Few people know what they want",
-        "b": ""
-      },
-      {
-        "h": "The timeline is the kicker",
-        "b": ""
-      }
-    ],
-    "ask": [
       "",
       ""
     ],
-    "updatedAt": "2026-11-24T00:07:32.773Z"
+    "updatedAt": "2026-11-30T17:32:05.861Z"
   }
 ]
