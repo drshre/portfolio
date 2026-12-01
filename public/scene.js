@@ -1933,12 +1933,14 @@ window.__dbg = { THREE, camera, controls, objects, scene };
     ['pan',   M('r'), 'Right-drag', 'to pan',   'h'],
   ];
   if (touch) hint.classList.add('is-touch');
+  // Touch gets just the prompts (no title, counter or close); desktop keeps the full card
   hint.innerHTML =
+    (touch ? '' :
     '<div class="ctrl-head"><span class="ctrl-title">Controls</span>' +
     '<span class="ctrl-count" aria-live="polite"><b>0</b>/' + steps.length + '</span>' +
     '<button type="button" class="ctrl-close" aria-label="Dismiss controls">' +
     '<svg viewBox="0 0 14 14" width="12" height="12" aria-hidden="true"><path d="M2 2l10 10M12 2L2 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>' +
-    '</button></div><div class="ctrl-items">' +
+    '</button></div>') + '<div class="ctrl-items">' +
     steps.map(([id, glyph, action, sub, dir], i) =>
       '<span class="ctrl-item" data-step="' + id + '" style="--i:' + i + '">' +
       '<span class="ctrl-key' + (dir ? ' move-' + dir : '') + '">' + glyph + CHECK + '</span>' +
@@ -1947,13 +1949,23 @@ window.__dbg = { THREE, camera, controls, objects, scene };
 
   const count = hint.querySelector('.ctrl-count b');
   const done = new Set();
+  // Fades away (CSS .is-fogging); remembered for the session
+  const fogAway = (delay) => {
+    if (fogAway.t) return;
+    try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
+    fogAway.t = setTimeout(() => {
+      hint.classList.add('is-fogging');
+      setTimeout(() => hint.remove(), 550);
+    }, delay);
+  };
   const complete = (id) => {
     if (done.has(id) || !hint.isConnected) return;
     done.add(id);
     hint.querySelector('[data-step="' + id + '"]').classList.add('is-done');
-    count.textContent = done.size;
+    if (count) count.textContent = done.size;
     if (window.sfx) sfx.coin();
-    if (done.size === steps.length) { hint.classList.add('is-complete'); if (window.sfx) setTimeout(sfx.fanfare, 380); }
+    if (touch) { fogAway(450); return; } // any one gesture is enough on touch
+    if (done.size === steps.length) { hint.classList.add('is-complete'); if (window.sfx) setTimeout(sfx.fanfare, 380); fogAway(1200); }
   };
 
   // Watch what the visitor actually does on the canvas
@@ -2010,7 +2022,8 @@ window.__dbg = { THREE, camera, controls, objects, scene };
     canvas.addEventListener('wheel', () => complete('zoom'), { passive: true });
   }
 
-  hint.querySelector('.ctrl-close').addEventListener('click', () => {
+  const closeBtn = hint.querySelector('.ctrl-close');
+  if (closeBtn) closeBtn.addEventListener('click', () => {
     hint.classList.remove('is-visible');
     try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
     setTimeout(() => hint.remove(), 450);
