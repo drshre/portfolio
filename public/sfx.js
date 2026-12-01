@@ -10,11 +10,16 @@
   try { muted = localStorage.getItem(KEY) === "1"; } catch (e) {}
 
   let ctx = null, master = null, fx = null, amb = null, noiseBuf = null, ambTimer = null;
-  const live = () => ctx && !muted && ctx.state === "running";
+  const live = () => {
+    if (!ctx || muted) return false;
+    if (ctx.state !== "running" && !document.hidden) ctx.resume();
+    return true;
+  };
+  const running = () => ctx && !muted && ctx.state === "running";
 
   /* ---- engine ---- */
   function init() {
-    if (ctx) { if (!muted && ctx.state === "suspended" && !document.hidden) ctx.resume(); return; }
+    if (ctx) { if (!muted && ctx.state !== "running" && !document.hidden) ctx.resume(); return; }
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!AC) return;
     ctx = new AC();
@@ -27,10 +32,11 @@
     noiseBuf = ctx.createBuffer(1, ctx.sampleRate * 2, ctx.sampleRate);
     const d = noiseBuf.getChannelData(0);
     for (let i = 0; i < d.length; i++) d[i] = Math.random() * 2 - 1;
-    if (muted) ctx.suspend();
+    const unlock = ctx.createBufferSource(); unlock.buffer = ctx.createBuffer(1, 1, 22050); unlock.connect(ctx.destination); unlock.start(0);
+    if (muted) ctx.suspend(); else ctx.resume();
     startAmbience();
   }
-  ["pointerdown", "pointerup", "touchend", "keydown"].forEach(t => addEventListener(t, init, { capture: true, passive: true }));
+  ["pointerdown", "pointerup", "touchend", "click", "keydown"].forEach(t => addEventListener(t, init, { capture: true, passive: true }));
   document.addEventListener("visibilitychange", () => {
     if (!ctx || muted) return;
     if (document.hidden) ctx.suspend(); else ctx.resume();
@@ -164,7 +170,7 @@
     fadeAmbience(4);
     const loop = () => {
       const night = document.documentElement.dataset.env === "night";
-      if (live() && onMeadow()) night ? cricket() : bird();
+      if (running() && onMeadow()) night ? cricket() : bird();
       ambTimer = setTimeout(loop, night ? 1400 + Math.random() * 2600 : 2600 + Math.random() * 6000);
     };
     ambTimer = setTimeout(loop, 1200);
