@@ -444,7 +444,7 @@ function aboutHTML(opts = {}) {
             <p class="ab-lede">I started out as a mechanical engineer because I like troubleshooting, experimenting, and making things, but fell in love with the speed at which I could create for digital spaces. So roughly 14 years ago, I jumped into Adobe Illustrator and never looked back. Now, I’m a designer, and an engineer, and a problem solver.</p>
             <p class="ab-lede">My view is that products are for people, and because all people are different, there’s no one right answer. For that reason, I’m never content with the status quo or the known way of doing things. I think there’s always an opportunity to do something different, more opinionated, and more focused.</p>
             <p class="ab-lede">Sometimes that’s a new take on something familiar, like rethinking how the humdrum alarm clock works. Sometimes it’s creating something that didn’t exist at all, like designing how people interact with a car that drives itself (US Patent 10,518,786).</p>
-            <p class="ab-lede">If you’re looking for something proven and on the beaten path, I’m probably not your guy, and that’s okay. But if you want something different, something invented, let’s make it happen together.</p>
+            <p class="ab-lede">If you’re looking to do something different, invent something new, let’s make it happen together.</p>
             <div class="ab-ctas">
               <a class="sign r gold" href="mailto:shreyas.parat@gmail.com"><span>Email me</span></a>
             </div>
