@@ -135,8 +135,8 @@ const ASSETS = {
     screens: shots("estimator", ["The welcome card: a ballpark timeline and budget in minutes, no RFP required", "Mid-conversation, answering with quick-tap replies", "The finished timeline at full width, with the Development milestone opened up", "Similar projects the studio has delivered, backing up the estimate"])
       .concat([{ src: "/screens/estimator-5.webp", alt: "On a phone: the estimate being prepared, with a progress bar under the chat", phone: true },
                { src: "/screens/estimator-6.webp", alt: "On a phone: optional add-ons like multi-language support, ready to add to the brief", phone: true }]) },
-  stash:      { hero: null, animatic: "/animatics/stash.mp4", screens: shots("stash", ["The keyboard opens with the app, ready to capture a thought", "Double-tap a note to highlight it", "Photos stacked in the stream, and a note crossed out with a swipe"]) },
-  nella:      { hero: null, animatic: "/animatics/nella.mp4", screens: shots("nella", ["Choosing a character: Astro the Gentle Fox", "Building a new character, Mad Libs style: Scout the Mischievous Koala", "The story read aloud word by word, with the character and setting above"]) },
+  stash:      { hero: { src: "/photos/stash-hero.webp", alt: "A woman in profile, her head made of rock and waterfalls, rising from water against an orange sky" }, animatic: "/animatics/stash.mp4", screens: shots("stash", ["The keyboard opens with the app, ready to capture a thought", "Double-tap a note to highlight it", "Photos stacked in the stream, and a note crossed out with a swipe"]) },
+  nella:      { hero: { src: "/photos/nella-hero.webp", alt: "An open storybook with two curved pages: a painted fox-eared dog, and a castle on a floating island" }, animatic: "/animatics/nella.mp4", screens: shots("nella", ["Choosing a character: Astro the Gentle Fox", "Building a new character, Mad Libs style: Scout the Mischievous Koala", "The story read aloud word by word, with the character and setting above"]) },
   annie:      { hero: null, animatic: "/animatics/annie.mp4", screens: shots("annie", ["October's spending as a spoke diagram, one spoke per day", "Logging a $61.72 purchase by hand", "The year at a glance, one spoke per month"]) }
 };
 
@@ -216,10 +216,11 @@ const LAYOUTS = {
     ["ask", 12, 2], ["link", 12, 2]
   ],
   stash: [
-    ["hook", 12, 3, "acc2"],
-    ["premise", 6, 6, "acc"], ["s1", 3, 6, "shot"], ["s2", 3, 6, "shot"],
-    ["b1", 4, 3], ["b2", 4, 3, "ink"], ["b3", 4, 3],
+    ["hook", 8, 4, "acc2"], ["premise", 4, 4, "acc"],
+    ["s1", 3, 6, "shot"], ["b1", 6, 3], ["s2", 3, 6, "shot"],
+    ["b2", 6, 3, "ink"],
     ["s3", 3, 6, "shot"], ["anim", 3, 6, "shot"], ["hero", 6, 6],
+    ["b3", 12, 2],
     ["facts", 4, 3], ["link", 4, 3, "acc"], ["ask", 4, 3]
   ],
   allora: [
